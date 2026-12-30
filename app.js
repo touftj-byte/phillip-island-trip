@@ -128,7 +128,7 @@ function plan() {
       el("p", {}, s.note),
       el("div", { class: "row" },
         p ? el("button", { type: "button", class: "textbtn", onclick: () => showOnMap(s.place) }, "Show on map") : null,
-        p && s.place !== "base" ? el("a", { href: `https://www.google.com/maps/dir/?api=1&destination=${p.ll}`, target: "_blank", rel: "noopener" }, "Directions") : null,
+        p && s.place !== "base" ? el("a", { href: `https://www.google.com/maps/dir/?api=1&destination=${p.drive || p.ll}`, target: "_blank", rel: "noopener" }, "Directions") : null,
         s.link ? el("a", { href: s.link, target: "_blank", rel: "noopener" }, "Details and tickets") : null,
         fixed ? null : el("button", { type: "button", class: "textbtn", "aria-label": `Remove ${s.name}`, onclick: () => {
           if (s.idea) delete state.add[s.id]; else state.gone.push(s.id);
