@@ -37,9 +37,8 @@ const DAYS = [
 
 /* status: booked | tobook | (none) */
 const STOPS = [
-  { id: "leave", day: "fri", time: "09:45", name: "Leave Melbourne", note: "About 90 minutes to the island, plus extra for holiday traffic." },
-  { id: "lunch1", day: "fri", time: "12:00", place: "winery", name: "Lunch at Phillip Island Winery", status: "tobook", note: "It's a public holiday, so confirm hours and any surcharge." },
-  { id: "checkin", day: "fri", time: "14:00", place: "base", name: "Check in", status: "booked", note: "The rest of the afternoon is free. Smiths Beach is a 5 minute drive." },
+  { id: "leave", day: "fri", time: "11:45", name: "Leave Melbourne", note: "Eat an early lunch first. The drive is about 1 hour 50, with a little extra for holiday traffic." },
+  { id: "checkin", day: "fri", time: "14:00", place: "base", name: "Arrive and check in", status: "booked", note: "Go straight to the house. You have about 2.5 hours free before dinner. Smiths Beach is a 5 minute drive." },
   { id: "dinner1", day: "fri", time: "17:00", place: "cowes", name: "Early dinner in Cowes", status: "tobook", note: "Grenache Wine Bar is one option. Take your warm jackets with you." },
   { id: "nobbies", day: "fri", time: "18:30", place: "nobbies", name: "Walk the Nobbies boardwalks", note: "Free clifftop views near the parade. The toilets here are closed." },
   { id: "penguins", day: "fri", time: "20:00", place: "penguins", name: "Penguin Parade", status: "booked", note: "Be there by 7:30 pm. The penguins come ashore from about sunset. No photos once it starts." },
@@ -59,14 +58,15 @@ const STOPS = [
 
 const IDEAS = [
   { id: "i-smiths", kind: "Coast", place: "smiths", day: "fri", time: "14:45", name: "Swim at Smiths Beach", cost: "Free", note: "The closest beach to the house. It's a surf beach, so swim between the flags." },
-  { id: "i-golf", kind: "Active", place: "redrocks", day: "fri", time: "14:30", name: "Par-3 golf at Red Rocks", cost: "Paid", note: "Call (03) 5919 0019 about club hire and holiday hours." },
-  { id: "i-pelicans", kind: "Wildlife", place: "pelicans", day: "fri", time: "12:00", name: "Pelican feeding at San Remo", cost: "Free", note: "Every day at midday, right before the bridge. Push lunch back to 1 pm if you add it." },
+  { id: "i-golf", kind: "Active", place: "redrocks", day: "fri", time: "14:45", name: "Par-3 golf at Red Rocks", cost: "Paid", note: "Call (03) 5919 0019 about club hire and holiday hours." },
+  { id: "i-pelicans", kind: "Wildlife", place: "pelicans", day: "sun", time: "12:00", name: "Pelican feeding at San Remo", cost: "Free", note: "Every day at midday, right by the bridge. It clashes with the 11 am seal cruise, so pick one." },
   { id: "i-roos", kind: "Wildlife", place: "wildlife", day: "sat", time: "15:00", name: "Hand-feed kangaroos", cost: "Paid", note: "At Phillip Island Wildlife Park near Cowes. Could replace the winery stop." },
   { id: "i-encore", kind: "Wildlife", place: "penguins", day: "sat", time: "21:45", name: "Penguin Encore", cost: "$34", link: BOOK, note: "A late session as the penguins settle into their burrows. Change the time to match your ticket." },
   { id: "i-bandicoot", kind: "Wildlife", place: "churchill", day: "sat", time: "20:45", name: "Bandicoot spotlight walk", cost: "$80", link: BOOK, note: "Starts at sunset, on selected nights only. Check it's running before you plan around it." },
   { id: "i-pyramid", kind: "Coast", place: "pyramid", day: "fri", time: "15:45", name: "Pyramid Rock lookout", cost: "Free", note: "A short walk to a big view. Part of the road is gravel." },
   { id: "i-pinnacles", kind: "Coast", place: "pinnacles", day: "sun", time: "15:45", name: "Pinnacles clifftop walk", cost: "Free", note: "A big clifftop walk with sea views. Allow a few hours, and take water and good shoes." },
   { id: "i-karts", kind: "Active", place: "circuit", day: "fri", time: "15:00", name: "Go-karts at the Grand Prix Circuit", cost: "Paid", note: "A scale version of the real track, with ocean views. Closed-toe shoes are safest." },
+  { id: "i-winery", kind: "Food", place: "winery", day: "fri", time: "14:45", name: "Phillip Island Winery", cost: "Paid", note: "Open until 5 pm. It's a public holiday on Friday, so check kitchen hours and any surcharge." },
   { id: "i-choc", kind: "Food", place: "choc", day: "sun", time: "15:45", name: "Chocolate Factory", cost: "Paid tour", note: "On the way to the bridge. The shop alone is a quick stop." },
   { id: "i-bbq", kind: "Food", place: "base", day: "sat", time: "18:45", name: "Barbecue on the deck", cost: "Groceries", note: "Swap it for dinner out. Get supplies at the farmers market." },
   { id: "i-music", kind: "Food", place: "cowes", day: "sun", time: "13:00", name: "Live on the Lawn, Cowes", cost: "Free", link: "https://www.visitbasscoast.com.au/events/listings", note: "The Smiley Doherty Duo play at Berninneit on Sunday. Check the start time." }
