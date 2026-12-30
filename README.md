@@ -7,3 +7,5 @@ An interactive weekend itinerary: plain HTML, CSS and JavaScript, no build step.
 - Changes made on the page are saved in that browser. **Share this plan** copies a link that carries them.
 
 Map data © OpenStreetMap contributors. Weather from Open-Meteo.
+
+After editing `data.js`, `app.js` or `style.css`, raise the `?v=` number in `index.html` so browsers fetch the new file.

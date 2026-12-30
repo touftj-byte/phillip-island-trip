@@ -140,9 +140,17 @@ function plan() {
 $("reset").onclick = () => { if (confirm("Put the plan back to how it started? Your changes will be lost.")) { state = clean(null); save(); render(); toast("Plan reset"); } };
 
 /* ---------- map ---------- */
-let map, layer, pins = {};
+let map, layer, pins = {}, tries = 0;
 function initMap() {
-  if (!window.L) { $("map").textContent = "The map couldn't load. Use the Directions links in the plan."; return; }
+  if (!window.L) {
+    $("map").textContent = tries < 3 ? "Loading the map…" : "The map couldn't load. Use the Directions links in the plan.";
+    if (tries++ < 3) setTimeout(() => {
+      const again = () => { initMap(); drawMap(); };
+      document.head.append(el("script", { src: "vendor/leaflet.js?retry=" + tries, onload: again, onerror: again }));
+    }, 1500);
+    return;
+  }
+  $("map").textContent = "";
   map = L.map("map", { scrollWheelZoom: false }).setView([-38.495, 145.24], 11);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   layer = L.layerGroup().addTo(map);
