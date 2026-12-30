@@ -139,24 +139,6 @@ function plan() {
 }
 $("reset").onclick = () => { if (confirm("Put the plan back to how it started? Your changes will be lost.")) { state = clean(null); save(); render(); toast("Plan reset"); } };
 
-/* ---------- ideas ---------- */
-let kind = "All";
-function ideas() {
-  const kinds = ["All", ...new Set(IDEAS.map(i => i.kind))];
-  $("filters").replaceChildren(...kinds.map(k => el("button", { type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; ideas(); } }, k)));
-  $("idealist").replaceChildren(...IDEAS.filter(i => kind === "All" || i.kind === kind).map(i => {
-    const on = state.add[i.id];
-    const pick = el("select", { "aria-label": `Day for ${i.name}` }, ...DAYS.map(d => el("option", { value: d.id, selected: d.id === i.day }, d.name)));
-    return el("li", {}, el("h3", {}, i.name, el("span", {}, i.cost)), el("p", {}, i.note),
-      el("div", { class: "addrow" }, ...(on
-        ? [el("span", { class: "added" }, `In ${DAYS.find(d => d.id === on).name}'s plan`), el("button", { type: "button", class: "textbtn", onclick: () => { delete state.add[i.id]; save(); render(); toast(`Removed ${i.name}`); } }, "Remove")]
-        : [pick, el("button", { type: "button", class: "btn", "aria-label": `Add ${i.name}`, onclick: () => {
-            state.add[i.id] = pick.value; day = pick.value; save(); render();
-            toast(`Added to ${DAYS.find(d => d.id === day).name} at ${nice(state.time[i.id] || i.time)}`);
-          } }, "Add to plan")])));
-  }));
-}
-
 /* ---------- map ---------- */
 let map, layer, pins = {};
 function initMap() {
@@ -236,7 +218,7 @@ $("share").onclick = async () => {
   try { await navigator.clipboard.writeText(url); toast("Link copied, with your changes included"); } catch { prompt("Copy this link:", url); }
 };
 
-function render() { tabs(); chart(); plan(); ideas(); drawMap(); }
+function render() { tabs(); chart(); plan(); drawMap(); }
 initMap(); render(); pack(); weather();
 if (fromLink) { $("sharednote").textContent = "You're looking at a shared version of the plan. If you change anything, it saves to this device only."; $("sharednote").hidden = false; }
 addEventListener("hashchange", () => { if (readHash()) location.reload(); });

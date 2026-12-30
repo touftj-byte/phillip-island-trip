@@ -2,7 +2,7 @@
 
 An interactive weekend itinerary: plain HTML, CSS and JavaScript, no build step.
 
-- `data.js` holds the stops, suggestions, tides, fallback weather and packing list. Edit this to change the plan.
+- `data.js` holds the stops, tides, fallback weather and packing list. Edit this to change the plan.
 - `app.js` runs the page. `style.css` styles it.
 - Changes made on the page are saved in that browser. **Share this plan** copies a link that carries them.
 

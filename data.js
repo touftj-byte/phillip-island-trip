@@ -60,6 +60,7 @@ const STOPS = [
   { id: "home", day: "sun", time: "16:00", name: "Drive home", note: "Expect a queue at the bridge." }
 ];
 
+/* Not shown on the page. Kept so plans that already include one of these still work. */
 const IDEAS = [
   { id: "i-smiths", kind: "Coast", place: "smiths", day: "fri", time: "14:45", name: "Swim at Smiths Beach", cost: "Free", note: "The closest beach to the house. It's a surf beach, so swim between the flags." },
   { id: "i-golf", kind: "Active", place: "redrocks", day: "fri", time: "14:45", name: "Par-3 golf at Red Rocks", cost: "Paid", note: "Call (03) 5919 0019 about club hire and holiday hours." },
